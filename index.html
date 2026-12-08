@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Análise de vendas baseada no conjunto público Online Retail II, da UCI."
+    >
+    <title>Online Retail II | Análise de vendas</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#" aria-label="Online Retail II, início">
+        <span class="brand-icon" aria-hidden="true">O</span>
+        <span>Online Retail II</span>
+      </a>
+      <div class="header-divider" aria-hidden="true"></div>
+      <span class="header-page">Análise de vendas</span>
+      <span class="demo-label">
+        <span class="status-dot"></span>
+        Dados públicos · UCI
+      </span>
+    </header>
+
+    <main class="workspace">
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="breadcrumb">PORTFÓLIO <span>/</span> ANÁLISE DE VENDAS</p>
+          <h1 id="page-title">Varejo online: vendas e pedidos</h1>
+          <p class="page-description">
+            Transações de uma varejista online do Reino Unido · dezembro de 2009 a dezembro de 2011 · GBP (£).
+          </p>
+        </div>
+        <button class="export-button" id="export-button" type="button">
+          <span aria-hidden="true">↓</span> Exportar produtos
+        </button>
+      </section>
+
+      <p class="load-error" id="data-error" role="status" hidden></p>
+
+      <section class="summary" aria-label="Indicadores do período">
+        <article class="summary-card">
+          <span class="summary-label">Valor registrado</span>
+          <strong id="revenue-value">£0.00</strong>
+          <span class="summary-note">Linhas positivas; inclui produtos e cobranças</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Pedidos</span>
+          <strong id="orders-value">0</strong>
+          <span class="summary-note">Faturas de venda, sem faturas canceladas</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Ticket médio</span>
+          <strong id="ticket-value">£0.00</strong>
+          <span class="summary-note">Valor registrado por fatura válida</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Unidades vendidas</span>
+          <strong id="units-value">0</strong>
+          <span class="summary-note">Quantidade positiva em vendas válidas</span>
+        </article>
+      </section>
+
+      <section class="filters" aria-label="Filtros do painel">
+        <label class="filter-field">
+          <span>Ano</span>
+          <select id="year-filter">
+            <option value="Todos">Todos os anos</option>
+          </select>
+        </label>
+        <label class="filter-field search-field">
+          <span>Buscar produto</span>
+          <input
+            id="product-filter"
+            type="search"
+            placeholder="Nome ou código do produto"
+            autocomplete="off"
+          >
+        </label>
+      </section>
+
+      <section class="sheet" aria-labelledby="monthly-title">
+        <div class="sheet-toolbar">
+          <div class="sheet-title">
+            <span class="sheet-icon" aria-hidden="true">▦</span>
+            <div>
+              <h2 id="monthly-title">Resumo mensal de transações</h2>
+              <p>Receita, pedidos, cancelamentos e devoluções</p>
+            </div>
+          </div>
+          <span class="row-count" id="monthly-count">0 meses</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">MÊS</th>
+                <th class="numeric" scope="col">PEDIDOS</th>
+                <th class="numeric" scope="col">UNIDADES</th>
+                <th class="numeric" scope="col">RECEITA (£)</th>
+                <th class="numeric" scope="col">VAR. MENSAL</th>
+                <th class="numeric" scope="col">FATURAS CANCELADAS</th>
+                <th class="numeric" scope="col">VALOR CANCELADO/DEVOLVIDO (£)</th>
+              </tr>
+            </thead>
+            <tbody id="monthly-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sheet" aria-labelledby="products-title">
+        <div class="sheet-toolbar">
+          <div class="sheet-title">
+            <span class="sheet-icon" aria-hidden="true">▦</span>
+            <div>
+              <h2 id="products-title">Mercadorias por produto</h2>
+              <p>Códigos de serviços e ajustes ficam fora deste ranking</p>
+            </div>
+          </div>
+          <span class="row-count" id="product-count">0 produtos</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="row-number" scope="col">#</th>
+                <th scope="col">CÓDIGO</th>
+                <th scope="col">PRODUTO</th>
+                <th class="numeric" scope="col">PEDIDOS</th>
+                <th class="numeric" scope="col">UNIDADES</th>
+                <th class="numeric" scope="col">RECEITA (£)</th>
+              </tr>
+            </thead>
+            <tbody id="product-table-body"></tbody>
+          </table>
+        </div>
+        <div class="sheet-footer">
+          <span class="sheet-tab">Produtos</span>
+          <span class="data-note" id="product-display-note"></span>
+        </div>
+      </section>
+
+      <section class="sheet" aria-labelledby="countries-title">
+        <div class="sheet-toolbar">
+          <div class="sheet-title">
+            <span class="sheet-icon" aria-hidden="true">▦</span>
+            <div>
+              <h2 id="countries-title">Vendas por país</h2>
+              <p>País informado para o pedido; ordenado pela receita</p>
+            </div>
+          </div>
+          <span class="row-count">10 principais</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="row-number" scope="col">#</th>
+                <th scope="col">PAÍS</th>
+                <th class="numeric" scope="col">PEDIDOS</th>
+                <th class="numeric" scope="col">CLIENTES IDENTIFICADOS</th>
+                <th class="numeric" scope="col">UNIDADES</th>
+                <th class="numeric" scope="col">RECEITA (£)</th>
+              </tr>
+            </thead>
+            <tbody id="country-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="data-note project-note">
+        O valor registrado inclui linhas positivas, inclusive algumas cobranças de postagem e ajustes.
+        Faturas iniciadas por “C” e quantidades negativas são mostradas separadamente; não há custos para
+        calcular lucro ou margem.
+      </p>
+      <p class="page-footer">
+        Fonte: <a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noreferrer">
+          UCI Online Retail II
+        </a> · Chen (2012) · CC BY 4.0
+      </p>
+    </main>
+  </body>
+</html>
