@@ -9,10 +9,14 @@ Projeto de análise de transações de varejo online usando dados públicos da U
 
 - **Dataset:** [Online Retail II — UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii).
 - **Referência:** Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. [DOI: 10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D).
-- **Licença:** Creative Commons Attribution 4.0 International (CC BY 4.0).
+- **Licença:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 - A planilha original tem 1.067.371 linhas e inclui fatura, produto, quantidade, data, preço, cliente e país.
 
 O arquivo original tem cerca de 44 MB e não é incluído no projeto. O script de download obtém a planilha diretamente do UCI. Os identificadores de cliente são usados apenas para contagem e não são publicados no painel.
+
+## Painel publicado
+
+O painel interativo está disponível em [GitHub Pages](https://alineneri.github.io/online-retail-ii-analise-vendas/).
 
 ## Perguntas de negócio
 
