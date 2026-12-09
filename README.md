@@ -1,8 +1,3 @@
-# Online Retail II — análise de vendas
-
-- **Área:** análise de dados para negócio.
-- **Posicionamento de portfólio:** analista de dados júnior avançado, com práticas intermediárias de SQL e Python.
-
 Projeto de análise de transações de varejo online usando dados públicos da UCI. A base representa uma empresa britânica entre dezembro de 2009 e dezembro de 2011; não representa uma loja da autora.
 
 ## Fonte e atribuição
@@ -14,9 +9,7 @@ Projeto de análise de transações de varejo online usando dados públicos da U
 
 O arquivo original tem cerca de 44 MB e não é incluído no projeto. O script de download obtém a planilha diretamente do UCI. Os identificadores de cliente são usados apenas para contagem e não são publicados no painel.
 
-## Painel publicado
-
-O painel interativo está disponível em [GitHub Pages](https://alineneri.github.io/online-retail-ii-analise-vendas/).
+## Painel publicado O painel interativo está disponível em [GitHub Pages](https://alineneri.github.io/online-retail-ii-analise-vendas/).
 
 ## Perguntas de negócio
 
